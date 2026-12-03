@@ -591,6 +591,7 @@ html.v-proj #undoBtn, html.v-proj #redoBtn, html.v-proj #resetAll, html.v-proj .
 .cmp-in .subpanel-title{margin-top:0}
 .cmp-in .subpanel-title small{text-transform:none;letter-spacing:0;font-weight:400;color:var(--muted)}
 #t2Tb tr{cursor:pointer} #t2Tb tr:hover td{background:var(--accent-soft)}
+#pend{display:none!important}
 </style>
 
 <div class="wrap">
@@ -6366,12 +6367,7 @@ setupTips();
 /* ---------- pendências (rascunho do autor; não entra no memorial — remover na versão final) ---------- */
 const PENDKEY='bse-pendencias';
 const PEND_ET=[['','geral'],['entrada','00 · Entrada'],['classificacao','01 · Rigidez'],['reacoes','02 · Reações'],['secao','03 · Seção S₁'],['armadura','04 · Armadura'],['cisalhamento','05 · Cisalhamento'],['puncao','06 · Punção'],['modelo3d','07 · 3D'],['resumo','Reações finais'],['conclusao','08 · Conclusão'],['tqscmp','09 · TQS × app'],['comparativo','Resumo do projeto']];
-const PEND_SEED=[
-  {t:'Cisalhamento: V_sd > V_Rd1 sem estribos', d:'L1: X 2,97×, Y 2,15×. Caminhos: (a) aumentar h — preferência dos projetistas, mas o bloco pode virar rígido e mudar o modelo (etapa 01); (b) dimensionar estribos (difícil de montar e concretar); (c) aumentar A_s1. Decidir qual adotar no TCC, como justificar e comparar com o TQS.', et:'cisalhamento'},
-  {t:'Proteção contra flambagem das barras (NBR 6118, 18.2.4)', d:'Só com as barras dobradas (2 ramos nas faces) quase todas ficam fora de 20·φt (X: 70 de 72). O app sugere grampos φ 12,5 c/ 18 × 20 cm. Decidir: aplicar o item ao pé da letra ou justificar que não se aplica (barras de flexão tracionadas, sem inversão de esforços) — achar referência e ver como o TQS trata.', et:'cisalhamento'},
-  {t:'Armadura de pele (N4)', d:'Calculada pela NBR 6118 17.3.5.2.3 por analogia com vigas (0,10 %·b_w por face, ≤ 5 cm²/m, s ≤ 20 cm, dispensável com H ≤ 60 cm). Confirmar se o critério de viga vale para bloco tratado como laje, a bitola (usual φ 8 a 12,5) e o item na NBR 6118:2023.', et:'armadura'},
-  {t:'Armadura construtiva / malha superior (N5/N6)', d:'Hoje é construtiva, não dimensionada (φ 12,5 a cada ~20 cm). Definir o critério (porcentagem da principal, mínima de laje, bibliografia ou o que o TQS adota) e se entra no resumo de aço como quantidade calculada.', et:'modelo3d'},
-];
+const PEND_SEED=[];
 let PEND=null;
 function pendLoad(){ try{ const v=JSON.parse(localStorage.getItem(PENDKEY)||'null'); if(Array.isArray(v)) return v; }catch(e){}
   return PEND_SEED.map((x,i)=>({id:Date.now()+i, t:x.t, d:x.d, et:x.et, done:false, at:'2026-10-12'})); }
