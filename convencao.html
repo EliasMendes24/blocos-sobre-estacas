@@ -1,0 +1,480 @@
+<meta charset="utf-8">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns=%22http://www.w3.org/2000/svg%22%20viewBox=%220%200%2064%2064%22%3E%3Crect%20width=%2264%22%20height=%2264%22%20rx=%2214%22%20fill=%22%2315202A%22/%3E%3Cpath%20d=%22M17%2023%20A15%2013%200%200%201%2045%2020%22%20fill=%22none%22%20stroke=%22%23F2A33A%22%20stroke-width=%224.2%22%20stroke-linecap=%22round%22/%3E%3Cpolygon%20points=%2239.5,16.5%2051,19%2044,27.5%22%20fill=%22%23F2A33A%22/%3E%3Crect%20x=%2226%22%20y=%2225%22%20width=%2212%22%20height=%229%22%20rx=%221.2%22%20fill=%22%23E24BB3%22/%3E%3Crect%20x=%228%22%20y=%2234%22%20width=%2248%22%20height=%2211%22%20rx=%222%22%20fill=%22%23F4F7F9%22/%3E%3Crect%20x=%2211%22%20y=%2245%22%20width=%227%22%20height=%226%22%20rx=%222%22%20fill=%22%23C9D3DC%22/%3E%3Crect%20x=%2246%22%20y=%2245%22%20width=%227%22%20height=%226%22%20rx=%222%22%20fill=%22%23C9D3DC%22/%3E%3Cpath%20d=%22M14.5%2061%20V57%22%20stroke=%22%236DB3E6%22%20stroke-width=%222.6%22%20stroke-linecap=%22round%22/%3E%3Cpolygon%20points=%2210.5,57.5%2018.5,57.5%2014.5,52.5%22%20fill=%22%236DB3E6%22/%3E%3Cpath%20d=%22M49.5%2062%20V57%22%20stroke=%22%23F07AA5%22%20stroke-width=%223.2%22%20stroke-linecap=%22round%22/%3E%3Cpolygon%20points=%2244.8,57.5%2054.2,57.5%2049.5,52%22%20fill=%22%23F07AA5%22/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Convenção Mxk e Myk</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --bg:#EEF1F3; --panel:#FBFCFC; --sunk:#E6EBEE; --ink:#15202A; --muted:#5A6772; --line:#CDD5DB; --soft:#DDE3E7;
+  --pos:#B4235A; --neg:#1D5E9B; --mom:#C77700; --dim:#2B8A57; --pillar:#6B1466; --pile:#C9D1D8;
+  --sans:"IBM Plex Sans",system-ui,"Segoe UI",sans-serif; --mono:"IBM Plex Mono",ui-monospace,Consolas,monospace; --disp:"Barlow Condensed","Arial Narrow",sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){ color-scheme:dark;
+  --bg:#0F1419; --panel:#171E25; --sunk:#121820; --ink:#E4EAEF; --muted:#8E9BA7; --line:#2C3640; --soft:#222B34;
+  --pos:#F07AA5; --neg:#6DB3E6; --mom:#F2B25C; --dim:#5CC58B; --pillar:#A45AA0; --pile:#3A4652; } }
+:root[data-theme="dark"]{ color-scheme:dark;
+  --bg:#0F1419; --panel:#171E25; --sunk:#121820; --ink:#E4EAEF; --muted:#8E9BA7; --line:#2C3640; --soft:#222B34;
+  --pos:#F07AA5; --neg:#6DB3E6; --mom:#F2B25C; --dim:#5CC58B; --pillar:#A45AA0; --pile:#3A4652; }
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--sans);padding-inline:16px;padding-block:24px 56px;margin:0}
+.wrap{max-width:1180px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+h1{font:700 clamp(2rem,4.6vw,3rem)/1 var(--disp);margin:4px 0 8px;text-wrap:balance;letter-spacing:.005em}
+h2{font:700 1.35rem/1.1 var(--disp);margin:0 0 10px;letter-spacing:.02em;text-wrap:balance}
+.eyebrow{font:600 .78rem var(--disp);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.lead{margin:0;color:var(--muted);max-width:74ch}
+.lead b{color:var(--ink);font-weight:600}
+.quote{border-left:3px solid var(--mom);padding:8px 14px;background:var(--panel);border-radius:0 8px 8px 0;max-width:86ch;font-size:.93rem;color:var(--muted)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;min-width:0}
+.controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px;align-items:end}
+.ctl label{display:flex;justify-content:space-between;gap:8px;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.ctl label b{font:500 .95rem var(--mono);color:var(--ink)}
+.ctl input[type=range]{width:100%;accent-color:var(--mom)}
+.presets{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 .85rem var(--sans);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:6px 11px;cursor:pointer}
+button:hover{border-color:var(--ink)} button.on{background:var(--ink);color:var(--panel);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,.pile:focus-visible{outline:2px solid var(--mom);outline-offset:2px}
+.toggles{display:flex;flex-direction:column;gap:6px}
+.chk{display:flex;gap:8px;align-items:center;font-size:.88rem;cursor:pointer}
+.chk input{width:16px;height:16px;accent-color:var(--mom)}
+.grid{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+@media (max-width:900px){.grid{grid-template-columns:1fr}}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+.fig{overflow-x:auto}
+.fig svg{display:block;width:100%;height:auto;min-width:420px}
+.cap{font-size:.8rem;color:var(--muted);margin:8px 0 0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.8rem;color:var(--muted);margin-top:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:middle}
+svg text{font-family:var(--mono)}
+.calc{font:.9rem/1.85 var(--mono);overflow-x:auto}
+.calc .row{white-space:nowrap}
+.calc .k{color:var(--muted)}
+.tag{display:inline-block;font:600 .7rem var(--disp);letter-spacing:.1em;text-transform:uppercase;padding:1px 7px;border-radius:3px;color:#fff}
+.explain{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.explain p{margin:0 0 10px;font-size:.93rem;max-width:62ch}
+table{border-collapse:collapse;width:100%;font-size:.88rem;font-variant-numeric:tabular-nums}
+th,td{padding:7px 9px;border-bottom:1px solid var(--soft);text-align:left;vertical-align:top}
+th{font:600 .74rem var(--disp);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border-bottom-color:var(--ink)}
+td code{font-family:var(--mono);font-size:.86rem}
+.steps{margin:0;padding-left:20px;font-size:.92rem} .steps li{margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.reset{border-color:var(--ink);font-weight:600}
+.btnrow{display:flex;flex-wrap:wrap;gap:8px}
+.adjbtn{background:var(--mom);border-color:var(--mom);color:#fff;font-weight:600}
+.adjbtn:hover{filter:brightness(1.07);border-color:var(--mom)}
+.adjform{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px 22px;align-items:end}
+.adjform select,.adjform input{width:100%;font:500 .95rem var(--mono);color:var(--ink);background:var(--sunk);border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+.tablewrap{overflow-x:auto}
+#adjTb td{font-family:var(--mono);font-size:.88rem}
+#adjTb tr.best td{background:color-mix(in srgb,var(--dim) 16%,transparent)}
+#adjTb tr.cur td:first-child{box-shadow:inset 3px 0 0 var(--mom)}
+.chip{display:inline-block;font:600 .7rem var(--disp);letter-spacing:.1em;text-transform:uppercase;padding:1px 7px;border-radius:3px;background:var(--dim);color:#fff}
+.head3d{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 16px;margin-bottom:10px}
+.head3d h2{margin:0}
+.v3wrap{position:relative;border:1px solid var(--soft);border-radius:8px;overflow:hidden;background:var(--sunk)}
+#v3{display:block;width:100%;height:460px;touch-action:none;cursor:grab}
+#v3:active{cursor:grabbing}
+@media (max-width:640px){#v3{height:340px}}
+.v3msg{position:absolute;inset:0;display:grid;place-items:center;padding:20px;text-align:center;color:var(--muted);pointer-events:none}
+[hidden]{display:none!important}
+.v3pad{position:absolute;right:10px;bottom:10px;display:grid;grid-template-columns:repeat(3,34px);gap:4px}
+.v3pad button{padding:4px 0;font:600 1rem var(--sans);background:color-mix(in srgb,var(--panel) 88%,transparent)}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Blocos sobre Estacas · convenção de sinais dos momentos</div>
+    <h1>Como Mxk e Myk mexem nas reações</h1>
+    <p class="lead">No app, <b>Mxk</b> é o momento que faz as reações <b>variarem ao longo de x</b> ("braço x") e <b>Myk</b> o que faz variarem <b>ao longo de y</b>. Mexa nos momentos e nas caixas de inversão e veja o bloco "inclinar" em planta, nos cortes e em perspectiva. Os dados iniciais são os do Exemplo L1.</p>
+  </header>
+  <div class="quote">"Uma convenção importante do programa: M<sub>xk</sub> é o momento que faz as reações variarem ao longo do eixo x (momento com "braço x") e M<sub>yk</sub> é o que faz variarem ao longo de y. Duas opções permitem inverter o sentido positivo de x e de y, para compatibilizar com o programa de onde os momentos foram tirados."</div>
+
+  <section class="panel controls" aria-label="Controles">
+    <div class="ctl"><label for="mx">M<sub>xk</sub> · braço x (kN·m) <b id="mxv"></b></label><input id="mx" type="range" min="-4000" max="4000" step="10"></div>
+    <div class="ctl"><label for="my">M<sub>yk</sub> · braço y (kN·m) <b id="myv"></b></label><input id="my" type="range" min="-4000" max="4000" step="10"></div>
+    <div class="toggles">
+      <label class="chk"><input id="invx" type="checkbox"> x positivo para a esquerda</label>
+      <label class="chk"><input id="invy" type="checkbox"> y positivo para baixo</label>
+    </div>
+    <div>
+      <div style="font-size:.82rem;color:var(--muted);margin-bottom:4px">Bloco de exemplo</div>
+      <div class="presets" id="presets"></div>
+    </div>
+    <div class="btnrow"><button type="button" id="adjBtn" class="adjbtn" aria-expanded="false" aria-controls="adj">Ajustar convenção de sinais</button><button type="button" id="reset" class="reset">↺ Restaurar valores iniciais</button></div>
+  </section>
+
+  <section class="panel adj" id="adj" hidden>
+    <h2>Ajustar a convenção de sinais</h2>
+    <p class="cap" style="margin:0 0 12px">Escolha uma estaca que você consegue identificar no programa de origem (de preferência um canto) e informe a reação dela lá. Sem o valor, o ajuste procura a combinação em que essa estaca é a mais carregada do bloco. O app testa as quatro combinações de sentido de x e de y e aplica a que bate.</p>
+    <div class="adjform">
+      <div class="ctl"><label for="adjPile">Estaca de referência</label><select id="adjPile"></select></div>
+      <div class="ctl"><label for="adjR">Reação no programa de origem (kN) · opcional</label><input id="adjR" type="number" step="0.1" placeholder="vazio = é a mais carregada"></div>
+      <div><button type="button" id="adjGo" class="adjbtn">Encontrar e aplicar</button></div>
+    </div>
+    <div class="tablewrap"><table id="adjTb" style="margin-top:12px"><thead><tr><th>x positivo para</th><th>y positivo para</th><th>R da estaca (kN)</th><th>Diferença</th><th>Estaca mais carregada</th><th></th></tr></thead><tbody></tbody></table></div>
+    <p class="cap" id="adjMsg" style="margin-top:10px"></p>
+  </section>
+
+  <section class="panel">
+    <div class="head3d">
+      <h2>Em 3D: o momento girando o bloco</h2>
+      <div class="presets">
+        <label class="chk"><input id="tilt" type="checkbox" checked> inclinação exagerada</label>
+        <button type="button" id="v3iso">Perspectiva</button>
+        <button type="button" id="v3front">Frente (plano x)</button>
+        <button type="button" id="v3side">Lateral (plano y)</button>
+        <button type="button" id="v3reset">Restaurar vista</button>
+      </div>
+    </div>
+    <div class="v3wrap"><canvas id="v3" tabindex="0" aria-label="Modelo 3D do bloco com as reações e os momentos. Use as setas do teclado para girar."></canvas><div class="v3msg" id="v3msg" hidden>Não foi possível carregar o 3D. As vistas 2D abaixo mostram o mesmo efeito.</div>
+      <div class="v3pad" role="group" aria-label="Girar e aproximar">
+        <button type="button" data-rot="zin" aria-label="Aproximar">+</button><button type="button" data-rot="up" aria-label="Inclinar para cima">▲</button><button type="button" data-rot="zout" aria-label="Afastar">−</button>
+        <button type="button" data-rot="left" aria-label="Girar para a esquerda">⟲</button><button type="button" data-rot="down" aria-label="Inclinar para baixo">▼</button><button type="button" data-rot="right" aria-label="Girar para a direita">⟳</button>
+      </div></div>
+    <label class="chk" style="margin-top:8px"><input id="spin" type="checkbox"> girar sozinho</label>
+    <p class="cap">Arraste para girar (ou use os botões no canto e as setas do teclado) · roda do mouse para aproximar · duplo clique restaura a vista. Setas embaixo de cada estaca: reação R (rosa recebe mais, azul alivia). Arcos laranja no pilar: sentido de giro de Mxk (no plano x) e de Myk (no plano y). Com a inclinação exagerada ligada, o bloco "tomba" para o lado que recebe mais carga.</p>
+  </section>
+
+  <div class="grid">
+    <div class="col">
+      <section class="panel">
+        <h2>Planta: quem ganha e quem perde carga</h2>
+        <div class="fig"><svg id="plan" viewBox="0 0 700 430" role="img" aria-label="Planta do bloco com a variação de reação em cada estaca"></svg></div>
+        <div class="legend"><span><i style="background:var(--pos)"></i>ΔP &gt; 0: a estaca recebe mais</span><span><i style="background:var(--neg)"></i>ΔP &lt; 0: a estaca alivia</span><span>✕ CG do grupo, origem de x′ e y′</span></div>
+        <p class="cap">A faixa de baixo mostra o efeito de Mxk (varia com x); a da esquerda, o de Myk (varia com y). Clique numa estaca para ver a conta.</p>
+      </section>
+      <section class="panel">
+        <h2>Em perspectiva: o "plano" das reações</h2>
+        <div class="fig"><svg id="iso" viewBox="0 0 700 380" role="img" aria-label="Colunas com a reação de cada estaca em perspectiva"></svg></div>
+        <p class="cap">Cada coluna é a reação final R = R<sub>grelha</sub> + ΔP. O plano tracejado é a média Nk/n. O momento inclina o topo das colunas como um plano: essa é a hipótese de bloco rígido usada na parcela ΔP.</p>
+      </section>
+    </div>
+    <div class="col">
+      <section class="panel">
+        <h2>Corte em X: efeito de Mxk</h2>
+        <div class="fig"><svg id="cutx" viewBox="0 0 520 250" role="img" aria-label="Corte na direção x com as reações somadas por coluna"></svg></div>
+      </section>
+      <section class="panel">
+        <h2>Corte em Y: efeito de Myk</h2>
+        <div class="fig"><svg id="cuty" viewBox="0 0 520 250" role="img" aria-label="Corte na direção y com as reações somadas por fileira"></svg></div>
+        <p class="cap">As setas somam as reações de cada coluna (corte X) ou fileira (corte Y). O arco no pilar mostra o sentido de giro que o momento impõe nesse plano.</p>
+      </section>
+      <section class="panel">
+        <h2>A conta da estaca <span id="selName"></span></h2>
+        <div class="calc" id="calc"></div>
+      </section>
+    </div>
+  </div>
+
+  <div class="explain">
+    <section class="panel">
+      <h2>Por que "braço x"?</h2>
+      <p>Na fórmula da parcela dos momentos, cada momento aparece multiplicado por uma coordenada:</p>
+      <p class="calc" style="margin:0 0 10px">ΔP<sub>i</sub> = Mxk·x′<sub>i</sub>/Σx′² + Myk·y′<sub>i</sub>/Σy′²</p>
+      <p>O "braço" é essa coordenada. Mxk multiplica x′, então ele separa as estacas da esquerda das da direita. Myk multiplica y′ e separa as de cima das de baixo.</p>
+      <p>Pela regra da mão direita, o momento que faz a carga variar ao longo de x é um giro <b>em torno do eixo y</b>. Por isso muitos programas o chamam de M<sub>y</sub>. O app dá o nome pelo braço, não pelo eixo de giro. É daí que vem a troca de nomes na hora de copiar os valores.</p>
+    </section>
+    <section class="panel">
+      <h2>Para que servem as caixas de inversão</h2>
+      <p>O app mede x′ e y′ a partir do CG das estacas, com x para a direita e y para cima. Se o programa de origem usa x para a esquerda ou y para baixo, o mesmo momento positivo carregaria o lado errado.</p>
+      <p>Marcar a caixa troca o sinal da coordenada: <span class="calc">x′ = −(x − x<sub>c</sub>)</span>. As estacas de cada lado trocam de papel. Nada mais muda: Σx′² e o valor de ΔP em módulo continuam iguais.</p>
+      <p>No Exemplo L1 as duas caixas estão marcadas, porque as reações da grelha vieram de um programa com x para a esquerda e y para baixo.</p>
+    </section>
+    <section class="panel">
+      <h2>Vindo do TQS</h2>
+      <table>
+        <thead><tr><th>No TQS</th><th>Gira em torno de</th><th>Varia ao longo de</th><th>No app</th></tr></thead>
+        <tbody>
+          <tr><td><code>MYY</code></td><td>y</td><td>x</td><td><code>Mxk = MYY/γ</code></td></tr>
+          <tr><td><code>MXX</code></td><td>x</td><td>y</td><td><code>Myk = −MXX/γ</code></td></tr>
+        </tbody>
+      </table>
+      <p style="margin-top:10px">γ = γf·γn = 1,68. O sinal de menos em Myk vem da regra da mão direita: MXX positivo comprime o lado de y negativo. A importação do .REP já faz essa troca e deixa as duas caixas desmarcadas.</p>
+    </section>
+    <section class="panel">
+      <h2>Como conferir a convenção</h2>
+      <ol class="steps">
+        <li>Escolha uma estaca de canto cuja reação você conhece no programa de origem.</li>
+        <li>Informe Nk, Mxk e Myk e deixe as caixas desmarcadas.</li>
+        <li>Se o app carregar o canto oposto, marque a caixa da direção em que a diferença aparece: x se o erro é esquerda/direita, y se é cima/baixo.</li>
+        <li>A reação dessa estaca deve bater com a do programa de origem.</li>
+      </ol>
+    </section>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const PRESETS = {
+  L1:{nome:'Exemplo L1 · 10 estacas', L:930, B:430, pil:{x:465,y:215,a:200,b:200}, D:80, Nk:16500, Mx:-540, My:3250, invX:true, invY:true,
+      piles:[[65,365,1734],[265,365,1901],[465,365,1979],[665,365,1901],[865,365,1734],[65,65,1734],[265,65,1901],[465,65,1979],[665,65,1901],[865,65,1734]]},
+  E4:{nome:'4 estacas', L:215, B:215, pil:{x:107.5,y:107.5,a:40,b:40}, D:50, Nk:3000, Mx:300, My:150, invX:false, invY:false,
+      piles:[[45,170,null],[170,170,null],[45,45,null],[170,45,null]]},
+  E2:{nome:'2 estacas', L:215, B:90, pil:{x:107.5,y:45,a:40,b:25}, D:50, Nk:1500, Mx:120, My:0, invX:false, invY:false,
+      piles:[[45,45,null],[170,45,null]]}
+};
+const $=id=>document.getElementById(id);
+const nf=(v,d=1)=>{ const r=Math.round(v*10**d)/10**d; return (Object.is(r,-0)?0:r).toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d}); };
+const sg=(v,d=1)=>(Math.round(v*10**d)>0?'+':'')+nf(v,d);
+let P, sel=0, key='L1';
+function load(k){ key=k; const s=PRESETS[k]; P=JSON.parse(JSON.stringify(s)); sel=0;
+  $('mx').value=P.Mx; $('my').value=P.My; $('invx').checked=P.invX; $('invy').checked=P.invY;
+  document.querySelectorAll('#presets button').forEach(b=>b.classList.toggle('on',b.dataset.k===k)); draw(); }
+function compute(){
+  const n=P.piles.length, xc=P.piles.reduce((a,p)=>a+p[0],0)/n, yc=P.piles.reduce((a,p)=>a+p[1],0)/n;
+  const sx=P.invX?-1:1, sy=P.invY?-1:1;
+  const ps=P.piles.map((p,i)=>({i, name:'E'+(i+1), X:p[0], Y:p[1], x:sx*(p[0]-xc)/100, y:sy*(p[1]-yc)/100, Rg0:p[2]}));
+  const Sx2=ps.reduce((a,p)=>a+p.x*p.x,0), Sy2=ps.reduce((a,p)=>a+p.y*p.y,0);
+  ps.forEach(p=>{ p.dMx=Sx2>1e-9?P.Mx*p.x/Sx2:0; p.dMy=Sy2>1e-9?P.My*p.y/Sy2:0; p.dP=p.dMx+p.dMy; p.Rg=p.Rg0==null?P.Nk/n:p.Rg0; p.R=p.Rg+p.dP; });
+  return {n,xc,yc,sx,sy,ps,Sx2,Sy2};
+}
+const css=()=>{ const s=getComputedStyle(document.documentElement); return n=>s.getPropertyValue(n).trim(); };
+function arrow(x1,y1,x2,y2,col,w=2,hs=9){ const a=Math.atan2(y2-y1,x2-x1);
+  return `<line x1="${x1}" y1="${y1}" x2="${x2-hs*0.7*Math.cos(a)}" y2="${y2-hs*0.7*Math.sin(a)}" stroke="${col}" stroke-width="${w}"/><path d="M${x2} ${y2} L${x2-hs*Math.cos(a-0.42)} ${y2-hs*Math.sin(a-0.42)} L${x2-hs*Math.cos(a+0.42)} ${y2-hs*Math.sin(a+0.42)} Z" fill="${col}"/>`; }
+function mix(t,T){ return t>=0?T('--pos'):T('--neg'); }
+
+function drawPlan(d,T){
+  const W=700,H=430,pl=78,pr=40,pt=40,pb=86, s=Math.min((W-pl-pr)/P.L,(H-pt-pb)/P.B), ox=pl+((W-pl-pr)-P.L*s)/2, oy=pt+((H-pt-pb)-P.B*s)/2;
+  const X=x=>ox+x*s, Y=y=>oy+(P.B-y)*s, mx=Math.max(1,...d.ps.map(p=>Math.abs(p.dP)));
+  let g=`<rect x="${X(0)}" y="${Y(P.B)}" width="${P.L*s}" height="${P.B*s}" fill="${T('--sunk')}" stroke="${T('--line')}" stroke-width="1.5"/>`;
+  g+=`<rect x="${X(P.pil.x-P.pil.a/2)}" y="${Y(P.pil.y+P.pil.b/2)}" width="${P.pil.a*s}" height="${P.pil.b*s}" fill="${T('--pillar')}" opacity=".78"/>`;
+  // faixa do efeito de Mxk (ao longo de x) e de Myk (ao longo de y)
+  const gx=P.Mx*d.sx, gy=P.My*d.sy;   // >0: cresce para a direita / para cima na tela
+  const band=(id,dir,val)=>{ const a=Math.abs(val)<1e-6?T('--line'):(val>0?T('--neg'):T('--pos')), b=Math.abs(val)<1e-6?T('--line'):(val>0?T('--pos'):T('--neg'));
+    return `<linearGradient id="${id}" x1="0" y1="${dir==='y'?1:0}" x2="${dir==='x'?1:0}" y2="0"><stop offset="0" stop-color="${a}"/><stop offset=".5" stop-color="${T('--sunk')}"/><stop offset="1" stop-color="${b}"/></linearGradient>`; };
+  g=`<defs>${band('gx','x',gx)}${band('gy','y',gy)}</defs>`+g;
+  const by=Y(0)+22; g+=`<rect x="${X(0)}" y="${by}" width="${P.L*s}" height="12" rx="6" fill="url(#gx)"/>`;
+  g+=`<text x="${X(0)}" y="${by+30}" font-size="12" fill="${T('--muted')}">efeito de Mxk ao longo de x ${Math.abs(P.Mx)<1e-6?'(nulo)':(gx>0?'→ cresce para a direita':'← cresce para a esquerda')}</text>`;
+  const bx=X(0)-30; g+=`<rect x="${bx}" y="${Y(P.B)}" width="12" height="${P.B*s}" rx="6" fill="url(#gy)"/>`;
+  g+=`<text x="${bx-8}" y="${(Y(P.B)+Y(0))/2}" font-size="12" fill="${T('--muted')}" text-anchor="middle" transform="rotate(-90 ${bx-8} ${(Y(P.B)+Y(0))/2})">efeito de Myk ${Math.abs(P.My)<1e-6?'(nulo)':(gy>0?'↑ cresce para cima':'↓ cresce para baixo')}</text>`;
+  // eixos x', y' no CG
+  const cx=X(d.xc), cy=Y(d.yc), L=46, ax=d.sx, ay=-d.sy;
+  g+=`<g stroke="${T('--ink')}" stroke-width="1.6"><path d="M${cx-6} ${cy-6} l12 12 M${cx+6} ${cy-6} l-12 12" fill="none"/></g>`;
+  g+=arrow(cx,cy,cx+ax*L,cy,T('--mom'),2.2)+arrow(cx,cy,cx,cy+ay*L,T('--mom'),2.2);
+  g+=`<text x="${cx+ax*(L+8)}" y="${cy+4}" font-size="13" font-weight="600" fill="${T('--mom')}" text-anchor="${ax>0?'start':'end'}">+x′</text><text x="${cx+6}" y="${cy+ay*(L+8)+(ay>0?10:0)}" font-size="13" font-weight="600" fill="${T('--mom')}">+y′</text>`;
+  // estacas
+  const R=Math.max(P.D/2*s,9);
+  d.ps.forEach(p=>{ const t=Math.abs(p.dP)/mx, col=Math.abs(p.dP)<0.05?T('--pile'):mix(p.dP,T);
+    g+=`<g class="pile" data-i="${p.i}" tabindex="0" role="button" aria-label="${p.name}: ΔP ${nf(p.dP)} kN" style="cursor:pointer">
+      <circle cx="${X(p.X)}" cy="${Y(p.Y)}" r="${R}" fill="${col}" fill-opacity="${0.28+0.72*t}" stroke="${p.i===sel?T('--ink'):'none'}" stroke-width="3"/>
+      <text x="${X(p.X)}" y="${Y(p.Y)-R-6}" font-size="12" text-anchor="middle" fill="${T('--ink')}">${p.name}</text>
+      <text x="${X(p.X)}" y="${Y(p.Y)+4}" font-size="11" text-anchor="middle" fill="${T('--ink')}">${sg(p.dP,0)}</text></g>`; });
+  $('plan').innerHTML=g;
+  $('plan').querySelectorAll('.pile').forEach(el=>{ const pick=()=>{ sel=+el.dataset.i; draw(); };
+    el.addEventListener('click',pick); el.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); pick(); } }); });
+}
+function drawCut(d,T,dir){
+  const W=520,H=250, key=dir==='x'?0:1, Lb=dir==='x'?P.L:P.B, pc=dir==='x'?P.pil.x:P.pil.y, ap=dir==='x'?P.pil.a:P.pil.b, M=dir==='x'?P.Mx:P.My, sgn=dir==='x'?d.sx:d.sy;
+  const Hb=Math.max(Lb*0.18,40), s=Math.min((W-60)/Lb,110/Hb), ox=(W-Lb*s)/2, top=74, X=u=>ox+u*s;
+  let g=`<rect x="${X(0)}" y="${top}" width="${Lb*s}" height="${Hb*s}" fill="${T('--sunk')}" stroke="${T('--line')}"/>`;
+  g+=`<rect x="${X(pc-ap/2)}" y="${top-34}" width="${ap*s}" height="34" fill="${T('--pillar')}" opacity=".78"/>`;
+  // arco do momento no pilar: horário se a carga cresce para a direita da tela
+  const cw=M*sgn>0, cx=X(pc), cy=top-48, r=20;
+  if(Math.abs(M)>1e-6){ const a1=cw?[cx-r,cy]:[cx+r,cy], a2=cw?[cx+r,cy]:[cx-r,cy];
+    g+=`<path d="M${a1[0]} ${a1[1]} A${r} ${r} 0 0 1 ${a2[0]} ${a2[1]}" fill="none" stroke="${T('--mom')}" stroke-width="2.4"/>`+arrow(a2[0],a2[1]-6,a2[0],a2[1]+3,T('--mom'),2.4,9);
+    g+=`<text x="${cx+(cw?r+10:-r-10)}" y="${cy-8}" font-size="13" font-weight="600" fill="${T('--mom')}" text-anchor="${cw?'start':'end'}">${dir==='x'?'Mxk':'Myk'} = ${nf(M,0)}</text>`; }
+  else g+=`<text x="${cx}" y="${cy-4}" font-size="13" fill="${T('--muted')}" text-anchor="middle">${dir==='x'?'Mxk':'Myk'} = 0</text>`;
+  // reações somadas por coluna/fileira
+  const m=new Map(); d.ps.forEach(p=>{ const u=p[dir==='x'?'X':'Y']; m.set(u,(m.get(u)||0)+p.R); });
+  const vals=[...m.values()], mx=Math.max(...vals.map(Math.abs)), mn=Math.min(...vals), base=top+Hb*s;
+  [...m.entries()].sort((a,b)=>a[0]-b[0]).forEach(([u,R])=>{ const len=18+70*(Math.abs(R)/mx), x=X(u), rel=(R-mn)/Math.max(1,mx-mn);
+    const col=vals.length>1&&Math.max(...vals)-mn>1?(rel>0.5?T('--pos'):T('--neg')):T('--ink');
+    g+=`<rect x="${x-P.D/2*s}" y="${base}" width="${Math.max(P.D*s,6)}" height="14" fill="${T('--pile')}"/>`;
+    g+=arrow(x,base+14+len,x,base+16,col,2.6)+`<text x="${x}" y="${base+30+len}" font-size="11" text-anchor="middle" fill="${col}">${nf(R,0)}</text>`; });
+  // eixo positivo da direção
+  const axR=sgn>0; g+=arrow(axR?X(0):X(Lb),26,axR?X(0)+56:X(Lb)-56,26,T('--ink'),1.6,7)+`<text x="${axR?X(0)+62:X(Lb)-62}" y="30" font-size="12" fill="${T('--ink')}" text-anchor="${axR?'start':'end'}">+${dir}′</text>`;
+  $(dir==='x'?'cutx':'cuty').innerHTML=g;
+}
+function drawIso(d,T){
+  const W=700,H=380, c=Math.cos(Math.PI/6), mean=P.Nk/d.n, mx=Math.max(...d.ps.map(p=>p.R),mean);
+  const k=150/mx; // altura das colunas
+  const P0=(x,y,z)=>[(x-y)*c,(x+y)*0.5-z];
+  const pts=[[0,0,0],[P.L,0,0],[P.L,P.B,0],[0,P.B,0],...d.ps.map(p=>[p.X,p.Y,p.R*k])].map(q=>P0(...q));
+  const xs=pts.map(q=>q[0]), ys=pts.map(q=>q[1]); const sc=Math.min((W-80)/(Math.max(...xs)-Math.min(...xs)),(H-60)/(Math.max(...ys)-Math.min(...ys)));
+  const ox=40-Math.min(...xs)*sc+((W-80)-(Math.max(...xs)-Math.min(...xs))*sc)/2, oy=30-Math.min(...ys)*sc;
+  const Pp=(x,y,z)=>{ const q=P0(x,y,z); return [ox+q[0]*sc, oy+q[1]*sc]; }, poly=a=>a.map(q=>Pp(...q).map(v=>v.toFixed(1)).join(',')).join(' ');
+  let g=`<polygon points="${poly([[0,0,0],[P.L,0,0],[P.L,P.B,0],[0,P.B,0]])}" fill="${T('--sunk')}" stroke="${T('--line')}"/>`;
+  const w=Math.min(P.D, P.L/6, P.B/3)/2*0.9;
+  [...d.ps].sort((a,b)=>(a.X+a.Y)-(b.X+b.Y)).forEach(p=>{ const h=p.R*k, x1=p.X-w,x2=p.X+w,y1=p.Y-w,y2=p.Y+w, col=Math.abs(p.dP)<0.05?T('--pile'):mix(p.dP,T);
+    g+=`<polygon points="${poly([[x2,y1,0],[x2,y2,0],[x2,y2,h],[x2,y1,h]])}" fill="${col}" fill-opacity=".55" stroke="${T('--line')}"/>`;
+    g+=`<polygon points="${poly([[x1,y2,0],[x2,y2,0],[x2,y2,h],[x1,y2,h]])}" fill="${col}" fill-opacity=".8" stroke="${T('--line')}"/>`;
+    g+=`<polygon points="${poly([[x1,y1,h],[x2,y1,h],[x2,y2,h],[x1,y2,h]])}" fill="${col}" fill-opacity=".35" stroke="${p.i===sel?T('--ink'):T('--line')}" stroke-width="${p.i===sel?2:1}"/>`;
+    const tp=Pp(p.X,p.Y,h); g+=`<text x="${tp[0]}" y="${tp[1]-8}" font-size="11" text-anchor="middle" fill="${T('--ink')}">${nf(p.R,0)}</text>`; });
+  // plano médio Nk/n
+  g+=`<polygon points="${poly([[0,0,mean*k],[P.L,0,mean*k],[P.L,P.B,mean*k],[0,P.B,mean*k]])}" fill="none" stroke="${T('--muted')}" stroke-dasharray="6 5"/>`;
+  const lp=Pp(0,P.B,mean*k); g+=`<text x="${lp[0]-6}" y="${lp[1]+4}" font-size="11" text-anchor="end" fill="${T('--muted')}">Nk/n = ${nf(mean,0)}</text>`;
+  // eixos x e y do bloco
+  const o=Pp(0,0,0), ex=Pp(P.L*0.25,0,0), ey=Pp(0,P.B*0.45,0);
+  g+=arrow(o[0],o[1],ex[0],ex[1],T('--ink'),1.4,7)+arrow(o[0],o[1],ey[0],ey[1],T('--ink'),1.4,7)+`<text x="${ex[0]+4}" y="${ex[1]-4}" font-size="12" fill="${T('--ink')}">x</text><text x="${ey[0]-10}" y="${ey[1]}" font-size="12" fill="${T('--ink')}">y</text>`;
+  $('iso').innerHTML=g;
+}
+function drawCalc(d){
+  const p=d.ps[sel]||d.ps[0]; $('selName').textContent=p.name;
+  const inv=(on,a)=>on?`−(${a})`:`(${a})`;
+  $('calc').innerHTML=[
+    `<div class="row"><span class="k">CG do grupo:</span> x<sub>c</sub> = ${nf(d.xc,1)} cm · y<sub>c</sub> = ${nf(d.yc,1)} cm</div>`,
+    `<div class="row"><span class="k">x′ =</span> ${inv(P.invX,`${nf(p.X,0)} − ${nf(d.xc,1)}`)}/100 = <b>${sg(p.x,2)} m</b> ${P.invX?'<span class="k">(x para a esquerda)</span>':''}</div>`,
+    `<div class="row"><span class="k">y′ =</span> ${inv(P.invY,`${nf(p.Y,0)} − ${nf(d.yc,1)}`)}/100 = <b>${sg(p.y,2)} m</b> ${P.invY?'<span class="k">(y para baixo)</span>':''}</div>`,
+    `<div class="row"><span class="k">Σx′² =</span> ${nf(d.Sx2,2)} m² · <span class="k">Σy′² =</span> ${nf(d.Sy2,2)} m²</div>`,
+    `<div class="row"><span class="k">ΔP<sub>Mx</sub> =</span> Mxk·x′/Σx′² = ${nf(P.Mx,0)} × ${nf(p.x,2)} / ${nf(d.Sx2,2)} = <b style="color:${p.dMx>=0?'var(--pos)':'var(--neg)'}">${sg(p.dMx)} kN</b></div>`,
+    `<div class="row"><span class="k">ΔP<sub>My</sub> =</span> Myk·y′/Σy′² = ${nf(P.My,0)} × ${nf(p.y,2)} / ${nf(d.Sy2,2)} = <b style="color:${p.dMy>=0?'var(--pos)':'var(--neg)'}">${sg(p.dMy)} kN</b></div>`,
+    `<div class="row"><span class="k">ΔP =</span> ${sg(p.dMx)} ${p.dMy<0?'−':'+'} ${nf(Math.abs(p.dMy))} = <b>${sg(p.dP)} kN</b></div>`,
+    `<div class="row"><span class="k">R =</span> R<sub>grelha</sub> + ΔP = ${nf(p.Rg)} ${p.dP<0?'−':'+'} ${nf(Math.abs(p.dP))} = <b>${nf(p.R)} kN</b> ${p.Rg0==null?'<span class="k">(sem grelha: Nk/n)</span>':''}</div>`
+  ].join('');
+}
+/* ---------- 3D (three.js) ---------- */
+// eixos: three X = x do bloco, three Z = −y do bloco (y vai para o fundo), three Y = vertical
+const V3={ok:typeof THREE!=='undefined', cam:{th:-0.65, ph:1.05, r:0}, fit:10, target:null, drag:null};
+function init3D(){
+  if(!V3.ok){ $('v3msg').hidden=false; return; }
+  const cv=$('v3');
+  V3.renderer=new THREE.WebGLRenderer({canvas:cv, antialias:true, alpha:true});
+  V3.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio||1));
+  V3.scene=new THREE.Scene(); V3.camera=new THREE.PerspectiveCamera(38,1,0.05,500); V3.target=new THREE.Vector3();
+  V3.scene.add(new THREE.HemisphereLight(0xffffff,0x8899aa,0.85)); const dl=new THREE.DirectionalLight(0xffffff,0.55); dl.position.set(6,12,8); V3.scene.add(dl);
+  V3.root=new THREE.Group(); V3.scene.add(V3.root);
+  // arrastar: começa no canvas e segue na janela inteira (não perde o giro se o cursor sair do desenho)
+  const rot=(dth,dph)=>{ V3.cam.th+=dth; V3.cam.ph=Math.min(Math.PI-0.05,Math.max(0.08,V3.cam.ph+dph)); render3D(); };
+  cv.addEventListener('pointerdown',e=>{ if(e.button!==0 && e.pointerType==='mouse') return; e.preventDefault(); V3.drag={x:e.clientX,y:e.clientY}; stopSpin(); try{ cv.setPointerCapture(e.pointerId); }catch(err){} cv.focus({preventScroll:true}); });
+  window.addEventListener('pointermove',e=>{ if(!V3.drag) return; const dx=e.clientX-V3.drag.x, dy=e.clientY-V3.drag.y; V3.drag={x:e.clientX,y:e.clientY}; rot(-dx*0.008,-dy*0.008); });
+  const end=()=>{ V3.drag=null; }; window.addEventListener('pointerup',end); window.addEventListener('pointercancel',end);
+  cv.addEventListener('keydown',e=>{ const m={ArrowLeft:[0.12,0],ArrowRight:[-0.12,0],ArrowUp:[0,-0.08],ArrowDown:[0,0.08]}[e.key]; if(m){ e.preventDefault(); stopSpin(); rot(...m); } });
+  document.querySelectorAll('[data-rot]').forEach(b=>b.addEventListener('click',()=>{ stopSpin(); const k=b.dataset.rot;
+    if(k==='zin'||k==='zout'){ V3.cam.r=Math.min(V3.fit*4,Math.max(V3.fit*0.25,V3.cam.r*(k==='zin'?0.85:1.18))); render3D(); }
+    else rot(...({left:[0.25,0],right:[-0.25,0],up:[0,-0.15],down:[0,0.15]})[k]); }));
+  $('spin').addEventListener('change',()=>{ if($('spin').checked) startSpin(); else stopSpin(); });
+  cv.addEventListener('wheel',e=>{ e.preventDefault(); V3.cam.r=Math.min(V3.fit*4,Math.max(V3.fit*0.25,V3.cam.r*(e.deltaY>0?1.1:0.9))); render3D(); },{passive:false});
+  cv.addEventListener('dblclick',()=>view3D('iso'));
+  new ResizeObserver(()=>render3D()).observe(cv);
+}
+function startSpin(){ if(V3.spin) cancelAnimationFrame(V3.spin); const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches; let last=performance.now();
+  const step=t=>{ V3.cam.th-=(t-last)*(reduce?0.00012:0.0004); last=t; render3D(); V3.spin=requestAnimationFrame(step); }; V3.spin=requestAnimationFrame(step); }
+function stopSpin(){ if(V3.spin){ cancelAnimationFrame(V3.spin); V3.spin=null; } const s=document.getElementById('spin'); if(s) s.checked=false; }
+function view3D(v){
+  const c={iso:[-0.65,1.05],front:[0,Math.PI/2-0.02],side:[Math.PI/2,Math.PI/2-0.02]}[v]||[-0.65,1.05];   // lateral vista de +x: +y do bloco à direita, como no corte Y
+  V3.cam.th=c[0]; V3.cam.ph=c[1]; V3.cam.r=V3.fit*1.55; render3D();
+}
+function render3D(){
+  if(!V3.renderer) return; const cv=$('v3'), w=cv.clientWidth, h=cv.clientHeight; if(!w||!h) return;
+  V3.renderer.setSize(w,h,false); V3.camera.aspect=w/h; V3.camera.updateProjectionMatrix();
+  const {th,ph,r}=V3.cam; V3.camera.position.set(V3.target.x+r*Math.sin(ph)*Math.sin(th), V3.target.y+r*Math.cos(ph), V3.target.z+r*Math.sin(ph)*Math.cos(th));
+  V3.camera.lookAt(V3.target); V3.renderer.render(V3.scene,V3.camera);
+}
+function textSprite(txt,color,size=0.55){
+  const c=document.createElement('canvas'), g=c.getContext('2d'), fs=64; g.font=`600 ${fs}px "IBM Plex Mono", monospace`;
+  const w=Math.ceil(g.measureText(txt).width)+24; c.width=w; c.height=fs+24; g.font=`600 ${fs}px "IBM Plex Mono", monospace`; g.fillStyle=color; g.textBaseline='middle'; g.fillText(txt,12,c.height/2);
+  const tex=new THREE.CanvasTexture(c); tex.minFilter=THREE.LinearFilter;
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:tex, depthTest:false, transparent:true})); sp.scale.set(size*w/c.height,size,1); sp.renderOrder=10; return sp;
+}
+function arrow3D(from,dir,len,color,rad){
+  const g=new THREE.Group(), m=new THREE.MeshStandardMaterial({color, roughness:.5}), hl=Math.min(len*0.35, rad*5);
+  const sh=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,Math.max(len-hl,0.001),16),m); sh.position.y=(len-hl)/2;
+  const hd=new THREE.Mesh(new THREE.ConeGeometry(rad*2.4,hl,20),m); hd.position.y=len-hl/2; g.add(sh,hd);
+  g.position.copy(from); g.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0), dir.clone().normalize()); return g;
+}
+// arco de momento: plane 'x' = plano vertical que contém x (giro em torno de y); 'y' = plano que contém y
+function momentArc(plane,cw,radius,color,tube){
+  const g=new THREE.Group(), m=new THREE.MeshStandardMaterial({color, roughness:.45, side:THREE.DoubleSide});
+  const arc=1.4*Math.PI, a0=-0.2*Math.PI;
+  const tor=new THREE.Mesh(new THREE.TorusGeometry(radius,tube,12,48,arc),m); tor.rotation.z=a0; g.add(tor);
+  const ae=a0+arc, cone=new THREE.Mesh(new THREE.ConeGeometry(tube*3,tube*8,16),m);
+  cone.position.set(radius*Math.cos(ae),radius*Math.sin(ae),0); cone.rotation.z=ae;            // tangente anti-horária
+  g.add(cone);
+  if(cw) g.scale.x=-1;                    // espelha para horário (visto de frente)
+  if(plane==='y') g.rotation.y=Math.PI/2;  // plano vertical que contém y: o x local passa a apontar para +y do bloco
+  return g;
+}
+function clear3D(o){ o.traverse(n=>{ if(n.geometry) n.geometry.dispose(); if(n.material){ if(n.material.map) n.material.map.dispose(); n.material.dispose(); } }); while(o.children.length) o.remove(o.children[0]); }
+function build3D(d,T){
+  if(!V3.renderer) return;
+  const col=n=>new THREE.Color(T(n)||'#888'), root=V3.root; clear3D(root);
+  const span=Math.max(P.L,P.B), k=10/span, L=P.L*k, B=P.B*k, H=Math.max(P.L,P.B)*0.16*k, D=P.D*k, pileL=H*1.6;
+  const X=x=>(x-P.L/2)*k, Z=y=>-(y-P.B/2)*k;
+  // grupo que inclina (bloco, pilar e estacas)
+  const tg=new THREE.Group(); root.add(tg);
+  const conc=new THREE.MeshStandardMaterial({color:col('--pile'), roughness:.9, transparent:true, opacity:.55});
+  const blk=new THREE.Mesh(new THREE.BoxGeometry(L,H,B),conc); blk.position.y=H/2; tg.add(blk);
+  const edges=new THREE.LineSegments(new THREE.EdgesGeometry(blk.geometry), new THREE.LineBasicMaterial({color:col('--muted')})); edges.position.copy(blk.position); tg.add(edges);
+  const pa=P.pil.a*k, pb=P.pil.b*k, ph=H*1.4;
+  const pil=new THREE.Mesh(new THREE.BoxGeometry(pa,ph,pb), new THREE.MeshStandardMaterial({color:col('--pillar'), roughness:.7}));
+  pil.position.set(X(P.pil.x),H+ph/2,Z(P.pil.y)); tg.add(pil);
+  const pileMat=new THREE.MeshStandardMaterial({color:col('--muted'), roughness:.9});
+  d.ps.forEach(p=>{ const cy=new THREE.Mesh(new THREE.CylinderGeometry(D/2,D/2,pileL,24),pileMat); cy.position.set(X(p.X),-pileL/2,Z(p.Y)); tg.add(cy);
+    const lb=textSprite(p.name, T('--ink'), 0.42); lb.position.set(X(p.X),H+0.25,Z(p.Y)); tg.add(lb); });
+  // inclinação exagerada ("gangorra"): tomba para o lado que recebe mais carga
+  const gx=P.Mx*d.sx, gy=P.My*d.sy, ex=$('tilt').checked?1:0, amp=7*Math.PI/180;
+  tg.rotation.z=-ex*amp*Math.max(-1,Math.min(1,gx/2500));
+  tg.rotation.x=-ex*amp*Math.max(-1,Math.min(1,gy/2500));
+  // setas das reações (verticais, fora do grupo inclinado)
+  const mx=Math.max(...d.ps.map(p=>Math.abs(p.R))), maxLen=H*3.2, rad=Math.max(D*0.07,0.03);
+  d.ps.forEach(p=>{ const len=0.2*maxLen+0.8*maxLen*Math.abs(p.R)/mx, c=Math.abs(p.dP)<0.05?T('--muted'):(p.dP>0?T('--pos'):T('--neg'));
+    const tip=new THREE.Vector3(X(p.X),-pileL-0.05,Z(p.Y)), from=tip.clone().add(new THREE.Vector3(0,-len,0));
+    root.add(arrow3D(from,new THREE.Vector3(0,1,0),len,new THREE.Color(c),rad));
+    const lb=textSprite(nf(p.R,0), c, 0.38); lb.position.set(X(p.X),-pileL-len-0.35,Z(p.Y)); root.add(lb); });
+  // arcos dos momentos sobre o pilar
+  const top=new THREE.Vector3(X(P.pil.x), H+ph+0.1, Z(P.pil.y)), ar=Math.max(pa,pb)*0.6+0.5, tube=0.05;
+  if(Math.abs(P.Mx)>1e-6){ const a=momentArc('x', gx>0, ar, col('--mom'), tube); a.position.copy(top).add(new THREE.Vector3(0,ar*0.2,0)); root.add(a);
+    const lb=textSprite(`Mxk = ${nf(P.Mx,0)}`, T('--mom'), 0.5); lb.position.set(top.x+ar+1.3, top.y+ar*0.6, top.z); root.add(lb); }
+  if(Math.abs(P.My)>1e-6){ const a=momentArc('y', gy>0, ar*1.35, col('--mom'), tube); a.position.copy(top).add(new THREE.Vector3(0,ar*0.2,0)); root.add(a);
+    const lb=textSprite(`Myk = ${nf(P.My,0)}`, T('--mom'), 0.5); lb.position.set(top.x, top.y+ar*1.6, top.z-ar*1.2); root.add(lb); }
+  // eixos x′ e y′ no CG das estacas (acompanham as caixas de inversão)
+  const cg=new THREE.Vector3(X(d.xc), H+0.02, Z(d.yc)), al=Math.min(L,B)*0.32;
+  root.add(arrow3D(cg,new THREE.Vector3(d.sx,0,0),al,col('--ink'),0.04), arrow3D(cg,new THREE.Vector3(0,0,-d.sy),al,col('--ink'),0.04));
+  const lx=textSprite('+x′', T('--ink'), 0.5); lx.position.copy(cg).add(new THREE.Vector3(d.sx*(al+0.5),0.2,0)); root.add(lx);
+  const ly=textSprite('+y′', T('--ink'), 0.5); ly.position.copy(cg).add(new THREE.Vector3(0,0.2,-d.sy*(al+0.5))); root.add(ly);
+  V3.fit=span*k; V3.target.set(0,-H*0.6,0); if(!V3.cam.r) V3.cam.r=V3.fit*1.55;
+  render3D();
+}
+
+function draw(){
+  P.Mx=+$('mx').value; P.My=+$('my').value; P.invX=$('invx').checked; P.invY=$('invy').checked;
+  $('mxv').textContent=nf(P.Mx,0); $('myv').textContent=nf(P.My,0);
+  const d=compute(), T=css(); drawPlan(d,T); drawCut(d,T,'x'); drawCut(d,T,'y'); drawIso(d,T); drawCalc(d);
+  try{ build3D(d,T); }catch(e){ console.error(e); $('v3msg').hidden=false; }
+  if(!$('adj').hidden){ fillAdjPiles(); runAdjust(false); }
+}
+$('reset').addEventListener('click',()=>{ load(key); view3D('iso'); });
+
+/* ---------- ajuste da convenção de sinais ---------- */
+// testa as 4 combinações de sentido de x e y e escolhe a que reproduz a estaca de referência
+function withConv(ix,iy){ const a=P.invX, b=P.invY; P.invX=ix; P.invY=iy; const d=compute(); P.invX=a; P.invY=b; return d; }
+function fillAdjPiles(){ const s=$('adjPile'), cur=s.value; s.innerHTML=P.piles.map((p,i)=>`<option value="${i}">E${i+1} · (${nf(p[0],0)}; ${nf(p[1],0)})</option>`).join(''); if(cur && +cur<P.piles.length) s.value=cur; }
+function runAdjust(apply){
+  const i=+$('adjPile').value||0, target=$('adjR').value.trim()===''?null:parseFloat($('adjR').value.replace(',','.'));
+  const combos=[[false,false],[true,false],[false,true],[true,true]].map(([ix,iy])=>{ const d=withConv(ix,iy), p=d.ps[i], top=d.ps.reduce((m,q)=>q.R>m.R?q:m);
+    const score = target!=null ? Math.abs(p.R-target) : (top.i===i ? 0 : top.R-p.R);
+    return {ix,iy,R:p.R,top,score}; });
+  const best=Math.min(...combos.map(c=>c.score)), bests=combos.filter(c=>Math.abs(c.score-best)<0.05);
+  $('adjTb').querySelector('tbody').innerHTML=combos.map((c,k)=>`<tr class="${Math.abs(c.score-best)<0.05?'best':''} ${c.ix===P.invX&&c.iy===P.invY?'cur':''}">
+    <td>${c.ix?'← esquerda':'direita →'}</td><td>${c.iy?'↓ baixo':'↑ cima'}</td><td>${nf(c.R)}</td>
+    <td>${target!=null?sg(c.R-target):(c.top.i===i?'—':'não é a maior')}</td><td>${c.top.name} · ${nf(c.top.R,0)}</td>
+    <td><button type="button" data-apply="${k}">Aplicar</button></td></tr>`).join('');
+  $('adjTb').querySelectorAll('[data-apply]').forEach(b=>b.addEventListener('click',()=>{ const c=combos[+b.dataset.apply]; $('invx').checked=c.ix; $('invy').checked=c.iy; draw(); runAdjust(false); }));
+  const pn='E'+(i+1), notes=[];
+  if(Math.abs(P.Mx)<1e-6) notes.push('Mxk = 0: o sentido de x não muda as reações.');
+  if(Math.abs(P.My)<1e-6) notes.push('Myk = 0: o sentido de y não muda as reações.');
+  let msg;
+  if(target==null && best>0.05) msg=`Em nenhuma das quatro combinações ${pn} é a estaca mais carregada (as reações da grelha e os momentos levam o máximo para outra estaca). Informe a reação de ${pn} no programa de origem para o ajuste comparar pelo valor.`;
+  else if(target!=null && best>Math.max(1,Math.abs(target)*0.02)) msg=`Nenhuma combinação reproduz ${nf(target)} kN em ${pn} (a mais próxima difere ${nf(best)} kN). Confira Nk, os momentos, as reações da grelha e se a estaca escolhida é a mesma nos dois programas.`;
+  else if(bests.length>1) msg=`${bests.length} combinações dão o mesmo resultado para ${pn}. ${notes.join(' ')||'Escolha outra estaca de referência, de preferência um canto, para desempatar.'}`;
+  else { const b=bests[0]; msg=`Convenção encontrada: x positivo para a ${b.ix?'esquerda':'direita'} e y positivo para ${b.iy?'baixo':'cima'}.`;
+    if(apply){ $('invx').checked=b.ix; $('invy').checked=b.iy; draw(); msg+=' Aplicada: as caixas de inversão foram marcadas de acordo.'; } }
+  $('adjMsg').textContent=msg;
+  if(apply && bests.length===1) runAdjustTableOnly();
+}
+function runAdjustTableOnly(){ const rows=$('adjTb').querySelectorAll('tbody tr'); rows.forEach((tr,k)=>{ const ix=k===1||k===3, iy=k>=2; tr.classList.toggle('cur', ix===P.invX && iy===P.invY); }); }
+$('adjBtn').addEventListener('click',()=>{ const open=$('adj').hidden; $('adj').hidden=!open; $('adjBtn').setAttribute('aria-expanded',String(open)); if(open){ fillAdjPiles(); runAdjust(false); $('adj').scrollIntoView({block:'nearest'}); } });
+$('adjGo').addEventListener('click',()=>runAdjust(true));
+$('adjPile').addEventListener('change',()=>runAdjust(false));
+$('adjR').addEventListener('input',()=>runAdjust(false));
+$('tilt').addEventListener('change',draw);
+$('v3iso').addEventListener('click',()=>view3D('iso')); $('v3front').addEventListener('click',()=>view3D('front'));
+$('v3side').addEventListener('click',()=>view3D('side')); $('v3reset').addEventListener('click',()=>view3D('iso'));
+try{ init3D(); }catch(e){ V3.ok=false; $('v3msg').hidden=false; }
+$('presets').innerHTML=Object.entries(PRESETS).map(([k,v])=>`<button type="button" data-k="${k}">${v.nome}</button>`).join('');
+$('presets').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>load(b.dataset.k)));
+['mx','my'].forEach(id=>$(id).addEventListener('input',draw)); ['invx','invy'].forEach(id=>$(id).addEventListener('change',draw));
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change',draw);
+new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+load('L1');
+</script>
